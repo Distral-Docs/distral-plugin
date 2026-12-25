@@ -10,7 +10,7 @@ The product itself (server, web app, gateway, and docs) lives in [Distral-Docs/d
 | --- | --- | --- |
 | **Claude Code** | [`plugins/distral-docs`](plugins/distral-docs) ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) | `/plugin install distral-docs --marketplace Distral-Docs/distral-plugin` |
 | **OpenAI Codex** | [`plugins/codex`](plugins/codex) ([`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)) | `codex mcp add distral --url 'https://mcp.distral.app/mcp'` |
-| **Gemini CLI** | [`gemini-extension.json`](gemini-extension.json) & [`GEMINI.md`](GEMINI.md) (repo root) | `gemini extensions install https://github.com/Distral-Docs/distral-plugin` |
+| **Gemini CLI** | [`gemini-extension.json`](gemini-extension.json), [`GEMINI.md`](GEMINI.md), [`commands/distral`](commands/distral) & [`skills/`](skills) (repo root) | `gemini extensions install https://github.com/Distral-Docs/distral-plugin` |
 | **Antigravity** | [`plugins/antigravity`](plugins/antigravity) | See [`plugins/antigravity/README.md`](plugins/antigravity/README.md) |
 | **Cursor** | [`plugins/cursor`](plugins/cursor) ([`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json)) | One-click `cursor://` link or `.cursor/mcp.json` |
 | **OpenCode** | [`plugins/opencode`](plugins/opencode) | `opencode mcp add distral --url https://mcp.distral.app/mcp` |
@@ -28,9 +28,9 @@ The product itself (server, web app, gateway, and docs) lives in [Distral-Docs/d
 | **Gemini** (Enterprise / Apps) | — | Custom MCP Server data store (`gemini-enterprise.md` in `distral-app`) |
 | **Microsoft Copilot** (Studio / M365) | [`plugins/microsoft-copilot`](plugins/microsoft-copilot) | Copilot Studio Streamable HTTP wizard or [`connector.openapi.yaml`](plugins/microsoft-copilot/connector.openapi.yaml) |
 | **Perplexity** | [`plugins/perplexity`](plugins/perplexity) | Custom remote MCP connector `https://mcp.distral.app/mcp` |
-| **Grok** (xAI) | [`plugins/grok`](plugins/grok) | Custom remote MCP connector `https://mcp.distral.app/mcp` |
+| **Grok** (xAI / Grok Build) | [`plugins/grok`](plugins/grok) | Custom connector `https://mcp.distral.app/mcp`, Grok Build plugin, or Responses API |
 | **DeepSeek** | [`plugins/deepseek`](plugins/deepseek) | Streamable HTTP MCP config for DeepSeek-powered MCP hosts / Agent Studios |
-| **Meta AI** (Llama Agents) | [`plugins/meta-ai`](plugins/meta-ai) | Muse Connector Platform / Llama MCP runner with `https://mcp.distral.app/mcp` |
+| **Meta AI** (Connectors, Muse Code & Llama Stack) | [`plugins/meta-ai`](plugins/meta-ai) | Connectors Program / Muse Code / Llama Stack `mcp::distral` (`https://mcp.distral.app/mcp`) |
 
 ## Claude Code
 
@@ -61,7 +61,7 @@ Then sign in inside Gemini CLI:
 /mcp auth distral
 ```
 
-By default `DISTRAL_MCP_URL` is `https://mcp.distral.app/mcp` (Distral Connect). To connect straight to a Distral Cloud workspace or self-hosted server, set `DISTRAL_MCP_URL` to `https://cloud.distral.app/w/<workspace>/mcp` or `https://<your-host>/mcp`.
+By default `DISTRAL_MCP_URL` is `https://mcp.distral.app/mcp` (Distral Connect). To connect straight to a Distral Cloud workspace or self-hosted server, set `DISTRAL_MCP_URL` to `https://cloud.distral.app/w/<workspace>/mcp` or `https://<your-host>/mcp`. Includes `/distral:recall`, `/distral:document`, `/distral:brainstorm`, and `/distral:conflicts` slash commands plus bundled `skills/`.
 
 ## Connect straight to your own server
 
